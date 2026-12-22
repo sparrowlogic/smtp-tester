@@ -27,8 +27,12 @@ LABEL org.opencontainers.image.title="smtp-tester" \
 
 # Unprivileged by default. The spool directory is created and chowned here rather than at
 # startup, because a bind mount over an unowned path is the usual way spooling fails on a
-# first `docker run -v`.
-RUN groupadd --system --gid 10001 smtp \
+# first `docker run -v`. The Corretto AL2023 image ships without groupadd/useradd, so
+# shadow-utils is installed for them.
+RUN dnf install -y --setopt=install_weak_deps=False shadow-utils \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf \
+    && groupadd --system --gid 10001 smtp \
     && useradd --system --uid 10001 --gid smtp --home /app --shell /usr/sbin/nologin smtp \
     && mkdir -p /data/mail \
     && chown -R smtp:smtp /data
