@@ -414,7 +414,7 @@ Every key is settable as an environment variable in the usual Spring Boot way
 The container is the supported install path, but the executable jar runs anywhere a JDK does:
 
 ```bash
-java -jar smtp-tester-0.1.0-exec.jar
+java -jar smtp-tester-0.2.0-exec.jar
 ```
 
 It is self-contained — the JTE templates are precompiled into it, so `src/main/jte` is not needed
@@ -422,7 +422,7 @@ at runtime — and every knob in the table above works as a `--flag`, an environ
 entry in an `application.yaml` you place beside it:
 
 ```bash
-java -jar smtp-tester-0.1.0-exec.jar --smtp-tester.smtp.port=2525 --server.port=9025
+java -jar smtp-tester-0.2.0-exec.jar --smtp-tester.smtp.port=2525 --server.port=9025
 ```
 
 ## Not built (deliberately)
@@ -458,10 +458,10 @@ with.
 
 ## Status
 
-Version `0.1.0` — the first published release.
+Version `0.2.0`.
 
 ```bash
-docker pull ghcr.io/sparrowlogic/smtp-tester:0.1.0   # or :latest
+docker pull ghcr.io/sparrowlogic/smtp-tester:0.2.0   # or :latest
 ```
 
 Published for `linux/amd64` and `linux/arm64`, so it runs natively on an x86 CI box and on an
@@ -469,7 +469,7 @@ Apple Silicon laptop. Each architecture is built on its own runner and has to st
 `/api/v1/inboxes` before the release tag is attached to it.
 
 There are no Maven coordinates and there will not be — see *Not built (deliberately)*. The image
-is the artefact. `./mvnw verify` produces `target/smtp-tester-0.1.0-exec.jar` locally if you would
+is the artefact. `./mvnw verify` produces `target/smtp-tester-0.2.0-exec.jar` locally if you would
 rather run it on a JDK directly.
 
 Being a `0.x` release, the HTTP API and the configuration keys may still change; the SMTP side is
