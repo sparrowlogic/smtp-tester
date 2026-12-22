@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-22
+
+### Changed
+
+- **Builds and runs on JDK 27, on Amazon Corretto.** The image is now
+  `amazoncorretto:27-al2023-headless` (was Temurin 26), and CI uses the Corretto distribution of
+  `setup-java`. The runtime image is Amazon Linux 2023 rather than Debian.
+- Dependencies refreshed (Spring, build tooling, jte 3.2.5, BouncyCastle 1.87, Maven wrapper
+  3.10.3). Dependabot now batches every minor and patch update into one pull request per
+  ecosystem.
+
+### Fixed
+
+- **Links in an HTML message preview did nothing.** Clicking one navigated the preview frame, which
+  the inbox page's `frame-src 'self'` blocked. Links now open in a new window. The preview stays
+  sandboxed: scripts and same-origin access are still denied.
+
+### Added
+
+- An "Open in new window" link above the HTML preview, to the sandboxed `/api/v1/messages/{id}/html`
+  response.
+
 ## [0.1.0] - 2026-09-14
 
 First release. A local SMTP server that captures mail instead of delivering it, published as a

@@ -11,7 +11,7 @@
 
     <groupId>com.sparrowlogic</groupId>
     <artifactId>smtp-tester</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <name>smtp-tester</name>
     <description>SMTP testing server with a web inbox, RFC compliance validation and an MCP server</description>
     <url>https://github.com/sparrowlogic/smtp-tester</url>
