@@ -4,8 +4,13 @@
 # The build stage needs a full JDK: the jte-maven-plugin precompiles every template into Java
 # classes that are then compiled into the jar. Without that step the running container would look
 # for src/main/jte on disk, not find it, and serve 404s for the whole UI.
-FROM eclipse-temurin:26-jdk AS build
+FROM amazoncorretto:27-al2023-jdk AS build
 WORKDIR /build
+
+# mvnw unpacks the Maven distribution with tar, which the Corretto AL2023 image does not ship.
+RUN dnf install -y --setopt=install_weak_deps=False tar gzip \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
 
 # Dependencies first, in their own layer, so editing source does not re-download the world.
 COPY .mvn/ .mvn/
@@ -18,7 +23,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests \
     && cp target/*-exec.jar /build/app.jar
 
 # ---- runtime --------------------------------------------------------------
-FROM eclipse-temurin:26-jre
+FROM amazoncorretto:27-al2023-headless
 LABEL org.opencontainers.image.title="smtp-tester" \
       org.opencontainers.image.description="SMTP testing server with a web inbox, RFC compliance validation and an MCP server" \
       org.opencontainers.image.source="https://github.com/sparrowlogic/smtp-tester" \
@@ -27,8 +32,12 @@ LABEL org.opencontainers.image.title="smtp-tester" \
 
 # Unprivileged by default. The spool directory is created and chowned here rather than at
 # startup, because a bind mount over an unowned path is the usual way spooling fails on a
-# first `docker run -v`.
-RUN groupadd --system --gid 10001 smtp \
+# first `docker run -v`. The Corretto AL2023 image ships without groupadd/useradd, so
+# shadow-utils is installed for them.
+RUN dnf install -y --setopt=install_weak_deps=False shadow-utils \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf \
+    && groupadd --system --gid 10001 smtp \
     && useradd --system --uid 10001 --gid smtp --home /app --shell /usr/sbin/nologin smtp \
     && mkdir -p /data/mail \
     && chown -R smtp:smtp /data

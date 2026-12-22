@@ -149,7 +149,7 @@ that restate the line below them.
   `.jte` file requires a rebuild — `src/main/jte` does not exist inside the container.
 - **ErrorProne needs `--add-exports`/`--add-opens`** and `<fork>true</fork>` to reach javac
   internals. Do not remove those `compilerArgs`; the build stops compiling without them.
-- **Java 26.** `java.version` is `26`; ErrorProne and NullAway must stay on versions that support
+- **Java 27.** `java.version` is `27`; ErrorProne and NullAway must stay on versions that support
   it.
 - **`insertReceivedHeaders(false)` is load-bearing.** Byte-exactness is the point of the spool; a
   `Received:` header would make every stored `.eml` differ from what was sent.

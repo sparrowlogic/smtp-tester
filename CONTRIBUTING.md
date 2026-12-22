@@ -4,7 +4,7 @@ Thanks for taking a look. Issues and pull requests are welcome.
 
 ## Requirements
 
-- **JDK 26.** The build targets `--release 26`; nothing older will compile it.
+- **JDK 27 (Amazon Corretto).** The build targets `--release 27`; nothing older will compile it.
 - **Make**, and Docker if you want to touch the image.
 
 Maven itself comes from the wrapper — use `./mvnw`, not a system `mvn`.
