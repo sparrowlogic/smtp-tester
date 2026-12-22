@@ -91,7 +91,8 @@
 
             <div class="panel" data-panel="html">
                 @if(parsed.html() != null)
-                    <iframe class="html-preview" sandbox="" referrerpolicy="no-referrer"
+                    <p><a href="${model.basePath()}/api/v1/messages/${message.id()}/html" target="_blank" rel="noopener noreferrer">Open in new window</a></p>
+                    <iframe class="html-preview" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"
                             src="${model.basePath()}/api/v1/messages/${message.id()}/html"
                             title="HTML body preview"></iframe>
                 @else

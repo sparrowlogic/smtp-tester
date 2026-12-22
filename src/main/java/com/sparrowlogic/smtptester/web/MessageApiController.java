@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The JSON and binary HTTP surface.
@@ -42,8 +44,14 @@ public class MessageApiController {
      * which is the same trade-off MailHog and Mailpit make for the same reason.
      */
     private static final String INERT_HTML_POLICY =
-            "sandbox; default-src 'none'; img-src data: http: https:; style-src 'unsafe-inline'; "
+            "sandbox allow-popups allow-popups-to-escape-sandbox; default-src 'none'; img-src data: http: https:; style-src 'unsafe-inline'; "
                     + "font-src data:; form-action 'none'; frame-ancestors 'self'";
+
+    private static final String BASE_TARGET = "<base target=\"_blank\">";
+    private static final Pattern HEAD_OPEN =
+            Pattern.compile("<head(?:\\s[^>]*)?>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern DOCTYPE =
+            Pattern.compile("^\\s*<!doctype[^>]*>", Pattern.CASE_INSENSITIVE);
 
     private final MailboxService mailbox;
     private final MessageViewMapper mapper;
@@ -135,7 +143,27 @@ public class MessageApiController {
 
     private String htmlBody(final MailMessage message) {
         final String html = message.parsed().html();
-        return html == null ? "<!doctype html><meta charset=\"utf-8\"><p>No HTML body.</p>" : html;
+        return html == null
+                ? "<!doctype html><meta charset=\"utf-8\"><p>No HTML body.</p>"
+                : withLinksOpeningInNewWindow(html);
+    }
+
+    /**
+     * Makes every link in the body open in a new window.
+     *
+     * <p>Without it a click navigates the preview frame itself, and the inbox page's
+     * {@code frame-src 'self'} then blocks the destination, so the link looks dead. The new window
+     * may leave the sandbox because it is the link's own site, not the inbox origin. The tag goes
+     * after the doctype so the body is still parsed in standards mode.
+     */
+    private static String withLinksOpeningInNewWindow(final String html) {
+        final Matcher head = HEAD_OPEN.matcher(html);
+        if (head.find()) {
+            return html.substring(0, head.end()) + BASE_TARGET + html.substring(head.end());
+        }
+        final Matcher doctype = DOCTYPE.matcher(html);
+        final int at = doctype.find() ? doctype.end() : 0;
+        return html.substring(0, at) + "<head>" + BASE_TARGET + "</head>" + html.substring(at);
     }
 
     /** The decoded content of one MIME part. */

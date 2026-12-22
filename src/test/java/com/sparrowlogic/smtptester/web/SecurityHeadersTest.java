@@ -100,7 +100,8 @@ class SecurityHeadersTest {
 
         final String policy = response.headers().firstValue("Content-Security-Policy").orElseThrow();
         // `sandbox` with no allow-list denies scripts, forms, plugins and same-origin access.
-        assertThat(policy).startsWith("sandbox;");
+        // Popups may escape so a clicked link opens its own site; scripts and our origin stay denied.
+        assertThat(policy).startsWith("sandbox allow-popups allow-popups-to-escape-sandbox;");
         assertThat(policy).doesNotContain("allow-scripts").doesNotContain("allow-same-origin");
         assertThat(policy).contains("default-src 'none'");
         assertThat(response.headers().firstValue("X-Content-Type-Options")).contains("nosniff");
