@@ -7,6 +7,11 @@
 FROM amazoncorretto:27-al2023-jdk AS build
 WORKDIR /build
 
+# mvnw unpacks the Maven distribution with tar, which the Corretto AL2023 image does not ship.
+RUN dnf install -y --setopt=install_weak_deps=False tar gzip \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
+
 # Dependencies first, in their own layer, so editing source does not re-download the world.
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
