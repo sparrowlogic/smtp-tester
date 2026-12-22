@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -51,20 +51,20 @@
         <java.version>27</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <spring-ai.version>2.0.1</spring-ai.version>
-        <jte.version>3.2.4</jte.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
+        <jte.version>3.2.5</jte.version>
         <jspecify.version>1.0.1</jspecify.version>
         <subethasmtp.version>7.2.2</subethasmtp.version>
-        <bouncycastle.version>1.86</bouncycastle.version>
+        <bouncycastle.version>1.87</bouncycastle.version>
 
-        <errorprone.version>2.50.0</errorprone.version>
-        <nullaway.version>0.14.1</nullaway.version>
-        <checkstyle.version>14.1.0</checkstyle.version>
-        <spotless.version>3.10.2</spotless.version>
+        <errorprone.version>2.54.0</errorprone.version>
+        <nullaway.version>0.14.4</nullaway.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
+        <spotless.version>3.12.0</spotless.version>
         <maven-reporting.version>3.6.0</maven-reporting.version>
         <!-- JaCoCo is on by default; opt out via `-Djacoco.skip=true` for fast loops. -->
         <jacoco.skip>false</jacoco.skip>
-        <jacoco.version>0.8.15</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
     </properties>
 
     <dependencyManagement>
