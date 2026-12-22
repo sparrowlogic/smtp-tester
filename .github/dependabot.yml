@@ -1,13 +1,23 @@
 # Keeping the dependency set current is a standing job, not something remembered at release time.
-# Grouped so a routine week is one PR to review rather than a dozen; anything with a CVE comes
+# Grouped so a routine week is one PR per ecosystem rather than a dozen; anything with a CVE comes
 # through on its own regardless of the schedule.
+#
+# Group order matters: a dependency lands in the first group it matches, so the named families
+# come first and the minor/patch catch-all last. Major bumps stay out of every group on purpose,
+# so each one is reviewed on its own.
 version: 2
 updates:
   - package-ecosystem: maven
     directory: /
     schedule:
       interval: weekly
+      day: monday
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - java
+    commit-message:
+      prefix: "build(deps)"
     groups:
       spring:
         patterns:
@@ -20,11 +30,21 @@ updates:
           - "com.diffplug.spotless:*"
           - "org.jacoco:*"
           - "org.apache.maven.plugins:*"
+      maven-minor-patch:
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    labels:
+      - dependencies
+      - github_actions
+    commit-message:
+      prefix: "ci(deps)"
     groups:
       actions:
         patterns:
@@ -34,3 +54,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    labels:
+      - dependencies
+      - docker
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      docker-minor-patch:
+        update-types:
+          - minor
+          - patch
