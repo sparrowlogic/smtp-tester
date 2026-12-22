@@ -172,6 +172,14 @@ class MessageApiControllerTest {
     }
 
     @Test
+    void htmlBodyOpensLinksInANewWindowSoThePreviewFrameNeverNavigatesAway() throws Exception {
+        final String id = this.receive(MailFixtures.HTML_ONLY, "dave@example.com");
+        this.mvc.perform(get("/api/v1/messages/{id}/html", id))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("<base target=\"_blank\">")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("<p>hello</p>")));
+    }
+
+    @Test
     void deleteReturnsOkWithACountAndRemovesTheMessage() throws Exception {
         this.mvc.perform(delete("/api/v1/messages/{id}", this.brokenId))
                 .andExpect(status().isOk())
